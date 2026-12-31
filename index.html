@@ -3,76 +3,169 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#111822">
+  <meta name="theme-color" content="#0a4aa3">
   <meta name="description" content="Kamera dengan panduan posisi kepala dan bahu untuk foto potret yang rapi.">
   <title>Panduan Foto Profil BB One</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111822'/%3E%3Cpath d='M16 51c3-9 11-10 12-15-6-3-9-9-9-16a13 13 0 0 1 26 0c0 7-3 13-9 16 1 5 9 6 12 15' fill='none' stroke='%23d8f2e9' stroke-width='4' stroke-linecap='round' stroke-dasharray='5 4'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a4aa3'/%3E%3Cpath d='M16 51c3-9 11-10 12-15-6-3-9-9-9-16a13 13 0 0 1 26 0c0 7-3 13-9 16 1 5 9 6 12 15' fill='none' stroke='%23ffd84a' stroke-width='4' stroke-linecap='round' stroke-dasharray='5 4'/%3E%3C/svg%3E">
   <style>
-    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#edf5f3;background:#0c121a}*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(circle at 75% 7%,#263943 0,transparent 38%),#0c121a}button,input{font:inherit}button{cursor:pointer}header{max-width:1140px;margin:auto;padding:26px 28px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{display:flex;gap:12px;align-items:center;font-size:15px;font-weight:750;letter-spacing:.02em}.mark{width:36px;height:36px;border:1px solid #6b928b;border-radius:11px;display:grid;place-items:center;color:#b9e6d8;font-size:21px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.17em;color:#9fb8b3;font-weight:700}.headnote{color:#a7b8bb;font-size:13px}main{max-width:1140px;margin:auto;padding:12px 28px 44px;display:grid;grid-template-columns:minmax(330px,1fr) minmax(280px,370px);gap:62px;align-items:start}.intro{margin-bottom:22px}.intro h1{font-size:clamp(27px,3vw,39px);line-height:1.12;letter-spacing:-.035em;margin:9px 0 8px}.intro p{color:#acbdbe;margin:0;font-size:14px;line-height:1.6}.stage-wrap{max-width:520px;margin:auto}.stage{position:relative;aspect-ratio:2/3;overflow:hidden;border-radius:20px;background:#202a34;box-shadow:0 22px 65px #0008,0 0 0 1px #78928d30}.stage video,.stage .placeholder,.stage #shot,.stage #guide{position:absolute;inset:0;width:100%;height:100%}.stage video{object-fit:cover;transform:scaleX(-1)}.stage.rear video{transform:none}.stage #shot{object-fit:contain;display:none;background:#17232d}.stage.review #shot{display:block}.stage.review video{visibility:hidden}.placeholder{display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:30px;color:#adbdc0;background:radial-gradient(circle at center 39%,#39434e,#222d38 72%);font-size:14px;line-height:1.5}.placeholder .camera-icon{font-size:38px;color:#cee7df;margin-bottom:12px}.stage.live .placeholder,.stage.review .placeholder{display:none}.stage #guide{pointer-events:none;filter:drop-shadow(0 1px 5px #101722a8)}.stage.review #guide{display:none}.badge{position:absolute;top:14px;left:14px;z-index:3;border:1px solid #d9eee44a;background:#14202ac4;backdrop-filter:blur(8px);border-radius:100px;color:#d9eee4;padding:7px 11px;font-size:11px;letter-spacing:.09em;font-weight:700}.stage .stage-bottom{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap;background:#111d27b8;color:#eaf5f0;border:1px solid #d2ece13c;border-radius:100px;padding:8px 14px;font-size:11px;max-width:94%}.stage.review .stage-bottom{display:none}.controls{display:flex;align-items:center;justify-content:center;gap:11px;margin:21px 0 14px}.primary,.secondary,.iconbtn{border-radius:12px;border:1px solid #71918a50;min-height:45px;padding:0 17px;background:#26333c;color:#eaf5ee;font-weight:650;font-size:13px}.primary{background:#bdebdc;color:#10211d;border-color:#bdebdc;box-shadow:0 5px 24px #9de9ce2b}.primary:hover{background:#d3f6e9}.secondary:hover,.iconbtn:hover{background:#33464c}.primary:disabled,.secondary:disabled,.iconbtn:disabled{opacity:.45;cursor:not-allowed}.iconbtn{min-width:45px;padding:0 12px}.controls button{white-space:nowrap}.hint{text-align:center;color:#849b9c;font-size:11px;line-height:1.55;max-width:440px;margin:auto}.panel{margin-top:74px;border:1px solid #9cbdb432;background:#15212bd9;border-radius:20px;padding:26px;box-shadow:0 16px 50px #0002}.section-title{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:750;margin-bottom:19px}.section-title span{color:#abddcc}.steps{list-style:none;margin:0;padding:0}.steps li{display:grid;grid-template-columns:25px 1fr;gap:12px;color:#b5c5c4;line-height:1.5;font-size:13px;margin:0 0 19px}.steps li strong{display:block;color:#ebf4f0;font-weight:650;margin-bottom:2px}.num{color:#bdebdc;font-size:12px;border:1px solid #699183;border-radius:7px;height:23px;display:grid;place-items:center}.divider{border-top:1px solid #77938d32;margin:20px 0}.option{display:flex;align-items:flex-start;gap:11px;color:#edf5f1;font-size:13px;font-weight:650;line-height:1.4;cursor:pointer}.option input{accent-color:#a8e2cd;width:17px;height:17px;margin:1px 0}.option small{display:block;color:#9cb2b1;font-weight:400;margin-top:4px;line-height:1.5}.upload{display:block;text-align:center;margin-top:13px;color:#a7cbbb;font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.upload input{display:none}.status{min-height:18px;color:#e5c59d;text-align:center;font-size:12px;margin:7px 0 0}.privacy{margin-top:20px;color:#819d9b;font-size:11px;line-height:1.55}@media(max-width:800px){header{padding:17px 18px}.headnote{display:none}main{grid-template-columns:1fr;gap:20px;padding:0 16px 35px}.intro{max-width:520px;margin:2px auto 16px}.stage-wrap{max-width:460px}.panel{margin:3px auto 0;max-width:520px;width:100%}.stage{border-radius:16px}.controls{margin:17px 0 9px}}@media(max-width:390px){.controls{gap:6px}.primary,.secondary{padding:0 10px;font-size:12px}.iconbtn{min-width:42px}}
-    .stage.lit video,.stage.lit.adjust #shot{filter:url(#lightFilter)}
-    .lighting{margin:16px 0;padding:15px 17px;border:1px solid #71918a50;border-radius:12px;background:#15212b}
-    .lighting-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;font-weight:650}
-    .lighting input{width:100%;margin:15px 0 7px;accent-color:#bdebdc;cursor:pointer}
-    .lighting-foot{display:flex;justify-content:space-between;align-items:center;color:#9cb2b1;font-size:11px}
-    .lighting button{color:#bdebdc;background:transparent;border:1px solid #71918a50;border-radius:7px;padding:5px 10px}
-    .fmt{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;color:#b5c5c4;font-size:12px}.fmt select{background:#26333c;color:#eaf5ee;border:1px solid #71918a50;border-radius:8px;padding:6px 8px;font:inherit}
-    .stage #shot{object-fit:fill}
-    .stage.adjust #shot{display:block;cursor:grab;touch-action:none}.stage.adjust video{visibility:hidden}.stage.adjust .placeholder{display:none}
-    .stage.brush #shot{touch-action:none;cursor:none}
-    .badge,.stage-bottom{display:none}.stage.live .badge,.stage.live .stage-bottom,.stage.adjust .stage-bottom{display:block}
-    .ring{position:absolute;z-index:4;border:2px solid #fff;box-shadow:0 0 0 1px #000a;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
-    .count{position:absolute;inset:0;z-index:5;display:grid;place-items:center;font-size:120px;font-weight:750;color:#fff;text-shadow:0 2px 18px #000c;pointer-events:none}
+    @font-face{font-family:"Plus Jakarta Sans";src:url(lib/fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+    :root{--biru:#0a4aa3;--biru-tua:#083c86;--biru-gelap:#06316f;--tinta:#10294d;--kuning:#ffd84a;--muda:#e3edfc;--ok:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");color-scheme:light;font:500 16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;background:var(--biru)}
+    *{box-sizing:border-box;min-width:0}
     [hidden]{display:none!important}
-    .quick{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:11px;margin:0 0 14px}
-    .quick .upload{margin:0;position:relative;display:inline-flex;align-items:center;min-height:45px;padding:0 17px;border:1px solid #71918a50;border-radius:12px;text-decoration:none;color:#eaf5ee;font-size:14px;font-weight:650}
-    .quick .upload:hover{background:#26333c}
-    .upload input{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-    .quick .fmt{margin:0;min-height:45px}
-    .tools{margin:0 0 14px;padding:14px 17px;border:1px solid #71918a50;border-radius:12px;background:#15212b;font-size:14px}
-    .tools p{margin:0 0 10px;color:#b5c5c4;font-size:13px;line-height:1.5}
-    .tools label{display:flex;align-items:center;gap:12px}.tools input{flex:1;min-width:0;height:28px;accent-color:#bdebdc;cursor:pointer}
-    .tool-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.tools button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #71918a50;background:#26333c;color:#eaf5ee;font-size:14px;font-weight:650}
-    .tools button[aria-pressed=true]{background:#bdebdc;color:#10211d}.tools button:disabled{opacity:.45;cursor:not-allowed}
-    button:focus-visible,input:focus-visible,select:focus-visible,#shot:focus-visible,.upload:focus-within{outline:3px solid #ffd58a;outline-offset:2px}
-    .eyebrow,.badge,.stage .stage-bottom,.lighting-foot,.privacy,.hint,.option small,.num,.fmt,.status{font-size:13px}
-    .intro p,.steps li,.option,.primary,.secondary{font-size:14px}.fmt select{min-height:40px;font-size:14px}.lighting button{min-height:36px}
-    .status{margin:0 0 10px}.white-option{margin:0 0 16px;padding:0 4px}
-    .panel .steps{margin-top:0}
-    @media(max-width:800px){.stage-wrap{max-width:min(460px,max(240px,calc((100dvh - 250px)*2/3)))}.stage-wrap .controls,.stage-wrap .quick{margin-left:-8px;margin-right:-8px}.intro .eyebrow{display:none}.intro h1{font-size:25px;margin-top:0}}
+    body{margin:0;min-height:100dvh;overflow-x:clip;background:var(--biru)}
+    h1,h2,p,ol{margin:0;padding:0}
+    button,input,select{font:inherit;color:inherit}
+    button,select,input[type=range],input[type=checkbox]{cursor:pointer}
+    button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 14px;border:0;border-radius:12px;background:var(--biru-tua);font-weight:600;transition:background-color .18s}
+    button:hover{background:var(--biru-gelap)}
+    button:disabled,input:disabled{opacity:.5;cursor:not-allowed}
+    :focus-visible,.pilih:focus-within,.seg label:has(:focus-visible){outline:3px solid var(--kuning);outline-offset:3px}
+    h1:focus{outline:none}
+    .ikon::before{content:"";flex:none;width:22px;height:22px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+    header,main,footer{max-width:1140px;margin:auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+    header{padding-top:max(14px,env(safe-area-inset-top))}
+    .brand{font-size:15px;font-weight:700;margin-bottom:8px}
+    .langkah{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .langkah button{width:100%;flex-direction:column;align-items:stretch;gap:5px;padding:5px 0;border-radius:4px;background:none;text-align:left;color:#d5e4fb}
+    .langkah button::before{content:"";height:5px;border-radius:9px;background:#4f82c9}
+    .langkah button:disabled{opacity:1}
+    .langkah button:not(:disabled):hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+    .langkah [aria-current=step]{color:#fff;font-weight:800}
+    .langkah [aria-current=step]::before{background:var(--kuning)}
+    main{display:flex;flex-direction:column;gap:14px;padding-top:8px;padding-bottom:24px}
+    .judul{display:flex;flex-direction:column;gap:5px}
+    h1{font-size:25px;line-height:1.15;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+    .hint{color:var(--muda);text-wrap:pretty}
+    .bingkai{align-self:center;width:min(100%,318px,max(200px,calc((100dvh - 372px)*2/3)));padding:10px 10px 0;background:#fff;color:var(--tinta);border-radius:4px;box-shadow:0 18px 34px #04275c80}
+    [data-mode=idle] .bingkai{width:min(100%,218px)}
+    .stage{position:relative;aspect-ratio:2/3;overflow:hidden;background:#dfe5ec}
+    .stage video,.stage #shot,.stage #guide,.contoh{position:absolute;inset:0;width:100%;height:100%;display:block}
+    .stage video{object-fit:cover;transform:scaleX(-1)}
+    .stage.rear video{transform:none}
+    .stage #shot{display:none;object-fit:fill}
+    .stage.review #shot,.stage.adjust #shot{display:block}
+    .stage.review video,.stage.adjust video{visibility:hidden}
+    .stage.live .contoh,.stage.adjust .contoh,.stage.review .contoh{display:none}
+    .stage.lit video,.stage.lit.adjust #shot{filter:url(#lightFilter)}
+    .stage #guide{pointer-events:none;filter:drop-shadow(0 0 3px #0a2a1ecc)}
+    .stage.review #guide{display:none}
+    [data-mode=idle] #guide path{stroke:#7dffc4!important}
+    .stage.adjust #shot{cursor:grab;touch-action:none}
+    .stage.brush #shot{touch-action:none;cursor:none}
+    .ring{position:absolute;z-index:4;border:2px solid #fff;box-shadow:0 0 0 1px #000a;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
+    .count{position:absolute;inset:0;z-index:5;display:grid;place-items:center;font-size:120px;font-weight:800;color:#fff;background:#0005;text-shadow:0 2px 18px #000c;pointer-events:none}
+    .cap{min-height:46px;padding:4px 0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:15px;line-height:1.25}
+    .cap #tip,.cap #capText{display:flex;align-items:center;gap:7px}
+    .cap .ok{color:#0c5a3a}
+    .cap .ok::before{content:"";flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--ok) center/contain no-repeat;mask:var(--ok) center/contain no-repeat}
+    .aksi{display:flex;flex-direction:column;gap:12px}
+    .aksi h2,.lbl{font-size:16px;line-height:1.4;font-weight:700}
+    .grup{display:flex;flex-direction:column;gap:7px}
+    .baris{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .dua{display:flex;gap:10px}.dua>*{flex:1}
+    .primary{min-height:58px;border-radius:14px;background:var(--kuning);color:var(--tinta);font-weight:800;font-size:18px}
+    .primary{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E")}[data-mode=review] .primary{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v12M7 11l5 5 5-5M4 20h16'/%3E%3C/svg%3E")}
+    [data-mode=adjust] .primary{--i:var(--ok)}
+    #switch{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5l2-2.5M20 20v-5h-5'/%3E%3C/svg%3E")}#start{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E")}#uploadBox{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V4M7 9l5-5 5 5M4 16v4h16v-4'/%3E%3C/svg%3E")}
+    .primary:hover{background:#ffe27a}
+    .pilih{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:0 20px;border-radius:14px;background:#fff;color:var(--tinta);font-weight:700;font-size:18px;justify-content:flex-start;cursor:pointer}
+    .pilih:hover{background:#e9f1fd}
+    .pilih input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+    [data-mode=idle] #start{order:-2}[data-mode=idle] .upload{order:-1}
+    .seg{display:flex;gap:4px;margin:0;padding:4px;border:0;border-radius:12px;background:var(--biru-tua)}
+    .seg label,.seg button{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;border-radius:9px;background:none;font-weight:600;cursor:pointer}
+    .seg label:hover,.seg button:not(:disabled):hover{background:var(--biru-gelap)}
+    .seg input{position:absolute;opacity:0;pointer-events:none}
+    .seg label:has(:checked),.seg button[aria-pressed=true]{background:#fff!important;color:var(--biru);font-weight:800}
+    .kecil{font-size:14px;color:var(--muda)}
+    .aksi input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--kuning)}
+    .cek{display:flex;gap:11px;align-items:flex-start;cursor:pointer;font-weight:700}
+    .cek input{flex:none;width:21px;height:21px;margin:2px 0 0;accent-color:var(--kuning)}
+    .cek small{display:block;font-size:14px;font-weight:500;color:var(--muda)}
+    select{width:100%;min-height:46px;padding:0 12px;border:0;border-radius:12px;background:#fff;color:var(--tinta);font-weight:600}
+    #timerBox{display:flex;align-items:center;gap:8px;padding-left:14px;border-radius:12px;background:var(--biru-tua);font-weight:600}
+    #timerBox select{background:var(--biru-tua);color:#fff;padding:0 6px}
+    .status:empty{display:none}
+    .status{padding:10px 14px;border-radius:12px;background:var(--biru-gelap);font-weight:600;overflow-wrap:anywhere}
+    .link{align-self:center;background:none;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+    footer{padding-top:6px;padding-bottom:max(24px,env(safe-area-inset-bottom));color:var(--muda);font-size:14px}
+    details{border-top:1px solid #4f82c9;padding:6px 0}
+    summary{display:flex;align-items:center;justify-content:space-between;min-height:46px;font-size:16px;font-weight:700;color:#fff;cursor:pointer;list-style:none}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"";width:9px;height:9px;margin-right:6px;border:solid;border-width:0 2px 2px 0;rotate:45deg}
+    details[open] summary::after{rotate:225deg}
+    details ol{padding:0 0 12px 20px;font-size:16px}details li{padding:3px 0}
+    /* HP: foto tetap terlihat saat kuas, cahaya, atau zoom dipakai. */
+    @media(max-width:859px) and (min-height:640px){
+      :is([data-mode=review],[data-mode=adjust]) .bingkai{position:sticky;top:8px;z-index:6;width:min(100%,318px,calc((100dvh - 420px)*2/3))}
+      :is([data-mode=review],[data-mode=adjust]) .bingkai::before{content:"";position:absolute;z-index:-1;inset:-8px calc((100% - 100vw)/2);background:linear-gradient(var(--biru),var(--biru)) no-repeat}
+      :is([data-mode=review],[data-mode=adjust]) .bingkai::after{content:"";position:absolute;z-index:-1;inset:0;background:#fff;border-radius:4px}
+    }
+    @media(min-width:860px){
+      header,main,footer{padding-left:40px;padding-right:40px}
+      header{padding-top:24px}.brand{margin-bottom:14px}.langkah button{font-size:17px}
+      main{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;column-gap:72px;row-gap:24px;padding-top:28px;padding-bottom:32px}
+      .judul{gap:12px;padding-top:min(5vh,48px)}h1{font-size:46px;line-height:1.06;max-width:14ch}.hint{font-size:18px;max-width:44ch}
+      .aksi{max-width:480px;gap:16px}
+      .bingkai,[data-mode=idle] .bingkai{grid-column:2;grid-row:1/3;align-self:start;position:sticky;top:16px;width:min(420px,max(280px,calc((100dvh - 215px)*2/3)));padding:14px 14px 0}
+      .cap{min-height:54px;font-size:17px}
+    }
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
   </style>
 </head>
-<body>
-<header><div class="brand"><span class="mark">◎</span> PANDUAN POTRET FOTO PROFIL BB</div><div class="headnote">Posisikan wajah • Rapikan bahu • Ambil foto</div></header>
+<body data-mode="idle">
+<header><div class="brand">Panduan Potret Foto Profil BB</div>
+<nav aria-label="Langkah"><ol class="langkah"><li><button type="button" id="step1" aria-current="step">Siapkan</button></li><li><button type="button" id="step2" disabled>Foto</button></li><li><button type="button" id="step3" disabled>Simpan</button></li></ol></nav></header>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lightFilter" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma"/><feFuncG type="gamma"/><feFuncB type="gamma"/></feComponentTransfer></filter></svg>
 <main>
-  <section>
-    <div class="intro"><div class="eyebrow">Kamera dengan panduan postur</div><h1>Foto lebih rapi.</h1><p>Sejajarkan kepala dan bahu dengan garis putus-putus, lalu ambil foto saat posisi sudah pas.</p></div>
-    <div class="stage-wrap">
-      <div class="stage" id="stage">
-        <video id="video" autoplay muted playsinline aria-label="Pratinjau kamera"></video>
-        <div class="placeholder"><div class="camera-icon">▣</div><strong>Kamera siap digunakan</strong><span>Tekan “Nyalakan kamera” untuk melihat panduan langsung.</span></div>
-        <canvas id="shot" role="img" aria-label="Foto"></canvas>
-        <svg id="guide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536" preserveAspectRatio="none" aria-hidden="true">
+  <div class="judul"><h1 id="judul" tabindex="-1">Mau pakai foto dari mana?</h1><p class="hint" id="hint">Foto diproses di perangkat Anda dan tidak dikirim ke server.</p></div>
+  <div class="bingkai">
+    <div class="stage" id="stage">
+      <svg role="img" aria-label="Contoh posisi kepala dan bahu yang benar" viewBox="0 0 1024 1536" class="contoh">
+<rect width="1024" height="1536" fill="#ffffff"></rect>
+<g><rect width="1024" height="1536" fill="#b9b3a6"></rect><rect x="620" width="404" height="1536" fill="#a79f90"></rect><rect x="60" y="90" width="330" height="560" fill="#dfe6e2"></rect><rect x="215" y="90" width="16" height="560" fill="#8d8577"></rect><rect x="60" y="360" width="330" height="14" fill="#8d8577"></rect><rect x="800" y="330" width="224" height="22" fill="#6d6253"></rect><rect x="840" y="200" width="40" height="130" fill="#7c3b34"></rect><rect x="884" y="180" width="34" height="150" fill="#31566a"></rect><rect x="922" y="215" width="46" height="115" fill="#c7a55c"></rect></g>
+<path d="M0 1075C80 1035 160 1000 250 955C290 940 320 925 340 912H650C680 950 710 975 745 992C840 1032 895 1065 926 1125C972 1220 1000 1330 1024 1420V1536H0Z" fill="#22334f"></path>
+<path d="M330 915L500 1290 672 930 640 860H360Z" fill="#f4f6f8"></path>
+<path d="M372 760H625V925C600 1010 545 1060 498 1075C445 1055 395 1005 372 925Z" fill="#b97f5b"></path>
+<path d="M330 905L372 880 498 1080 420 1150ZM668 915L625 880 498 1080 580 1150Z" fill="#ffffff"></path>
+<path d="M330 915L262 950 200 1130 300 1170 260 1215 500 1536V1290ZM672 930L745 990 800 1130 705 1175 745 1215 500 1536V1290Z" fill="#1a2840"></path>
+<ellipse cx="276" cy="610" rx="42" ry="70" fill="#c48a64"></ellipse><ellipse cx="730" cy="610" rx="42" ry="70" fill="#b97f5b"></ellipse>
+<path d="M278 470C278 320 370 250 502 250S728 320 728 470V640C728 790 610 890 502 890S278 790 278 640Z" fill="#d49b74"></path>
+<path d="M640 330C700 370 728 420 728 470V640C728 790 610 890 502 890C620 840 680 740 680 620C680 500 670 420 640 330Z" fill="#c48a64"></path>
+<path d="M262 580C235 330 330 182 505 180C690 178 775 330 744 580C728 560 722 500 712 450C640 455 520 430 440 370C400 420 320 440 296 470C286 510 280 560 262 580Z" fill="#241c1a"></path>
+<path d="M352 535C380 512 425 512 452 530M556 530C585 512 628 512 656 535" stroke="#241c1a" stroke-width="15" fill="none" stroke-linecap="round"></path>
+<ellipse cx="404" cy="590" rx="34" ry="19" fill="#ffffff"></ellipse><ellipse cx="604" cy="590" rx="34" ry="19" fill="#ffffff"></ellipse><circle cx="404" cy="590" r="17" fill="#2b1d18"></circle><circle cx="604" cy="590" r="17" fill="#2b1d18"></circle>
+<path d="M368 584C385 566 424 566 440 584M568 584C585 566 624 566 640 584" stroke="#241c1a" stroke-width="8" fill="none" stroke-linecap="round"></path>
+<path d="M500 600C492 650 478 680 486 694C498 706 516 704 528 696" stroke="#a96d4b" stroke-width="10" fill="none" stroke-linecap="round"></path>
+<path d="M418 756C470 772 540 772 590 756C574 806 540 822 504 822S436 806 418 756Z" fill="#ffffff" stroke="#9c4f43" stroke-width="9" stroke-linejoin="round"></path></svg>
+      <video id="video" autoplay muted playsinline aria-label="Pratinjau kamera"></video>
+      <canvas id="shot" role="img" aria-label="Foto"></canvas>
+      <svg id="guide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 1057 C62 1022 140 987 216 949 C252 931 262 909 271 876 C280 842 286 832 327 824 C329 778 320 741 312 710 C279 731 245 712 225 686 C210 665 207 638 215 594 C220 557 238 527 267 523 C254 468 240 430 240 396 C240 278 340 168 497 166 C646 161 754 251 776 360 C789 419 768 484 755 541 C778 600 776 673 737 756 C712 811 669 864 638 902 C653 931 681 968 701 993 C779 1022 875 1054 916 1113 C966 1187 998 1321 1024 1410" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26 32"/>
         </svg>
-        <div class="ring" id="ring" hidden></div><div class="count" id="count" aria-live="assertive" hidden></div><span class="badge" id="badge">PANDUAN AKTIF</span><span class="stage-bottom" id="tip">Wajah di tengah · Bahu sejajar</span>
-      </div>
-      <div class="controls"><button class="secondary" id="start">Nyalakan kamera</button><button class="primary" id="capture" disabled>Ambil foto</button><button class="iconbtn" id="switch" title="Ganti kamera" aria-label="Ganti kamera" disabled>↻</button></div>
-      <p class="status" id="status" role="status" aria-live="polite"></p>
-      <div class="quick"><label class="upload">Unggah foto<input id="file" type="file" accept="image/*"></label><label class="fmt" id="timerBox">Timer <select id="timer"><option value="0">Mati</option><option value="3">3 detik</option><option value="10">10 detik</option></select></label></div>
-      <label class="option white-option"><input id="whiteBackground" type="checkbox"><span>Ubah latar belakang menjadi putih<small>Setelah foto diambil, orang dipisahkan dari latar secara otomatis. Pemakaian pertama mengunduh model sekitar 40 MB.</small></span></label>
-      <div class="tools" id="adjustTools" hidden><p>Geser foto agar kepala dan bahu mengikuti garis. Area di dalam bingkai inilah yang disimpan.</p><label>Zoom <input id="zoom" type="range" min="100" max="500" step="1" value="100"></label><div class="tool-row" style="margin:10px 0 0"><button id="autoFit" type="button">Posisi otomatis</button></div></div>
-      <div class="tools" id="brushTools" hidden><p>Ada bagian yang salah potong? Pilih “Hapus” untuk sisa latar atau “Kembalikan” untuk bagian orang yang hilang, lalu usap di foto.</p><div class="tool-row"><button id="erase" type="button" aria-pressed="false">Hapus</button><button id="restore" type="button" aria-pressed="false">Kembalikan</button><button id="undo" type="button" disabled>Urungkan</button></div><label>Ukuran kuas <input id="brushSize" type="range" min="1" max="20" step="1" value="6"></label></div>
-      <div class="lighting"><div class="lighting-head"><label for="brightness">☀ Pengatur cahaya</label><output id="brightnessValue" for="brightness">100%</output></div><input id="brightness" type="range" min="50" max="180" step="5" value="100" aria-describedby="brightnessHelp"><div class="lighting-foot"><span id="brightnessHelp">Gelap ← → Terang · Tersimpan pada foto</span><button id="resetLight" type="button">Reset</button></div></div>
-      <p class="hint" id="hint">Izinkan akses kamera saat diminta. Foto diproses di perangkat Anda.</p>
+      <div class="ring" id="ring" hidden></div><div class="count" id="count" aria-live="assertive" hidden></div>
     </div>
+    <div class="cap"><span id="tip" hidden>Wajah di tengah · Bahu sejajar</span><span id="capText">Contoh posisi yang benar</span></div>
+  </div>
+  <section class="aksi" aria-label="Pengaturan">
+    <div class="grup" id="adjustTools" hidden><label class="lbl" for="zoom">Zoom</label><input id="zoom" type="range" min="100" max="500" step="1" value="100"><button id="autoFit" type="button">Posisi otomatis</button></div>
+    <button type="button" class="primary ikon" id="capture" disabled>Ambil foto</button>
+    <div class="dua" id="cameraTools" hidden><label id="timerBox">Timer <select id="timer"><option value="0">Mati</option><option value="3">3 detik</option><option value="10">10 detik</option></select></label><button type="button" class="ikon" id="switch" disabled>Ganti kamera</button></div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <div class="grup" id="bgBox"><h2 id="bgLabel">Latar foto</h2><div class="seg" role="radiogroup" aria-labelledby="bgLabel"><label><input type="radio" name="latar" id="originalBackground" checked>Asli</label><label><input type="radio" name="latar" id="whiteBackground">Putih</label></div><p class="kecil" id="bgNote">Latar putih mengunduh model sekitar 40 MB pada pemakaian pertama.</p></div>
+    <label class="cek" id="greenBox" hidden><input id="greenScreen" type="checkbox" checked><span>Koreksi green screen<small>Mengurangi pantulan hijau di tepi rambut dan bahu. Matikan jika pakaian hijau ikut berubah warna.</small></span></label>
+    <div class="grup" id="brushTools" hidden><h2>Rapikan tepi</h2><p class="kecil">Pilih “Hapus” untuk sisa latar atau “Kembalikan” untuk bagian orang yang hilang, lalu usap di foto.</p><div class="seg"><button id="erase" type="button" aria-pressed="false">Hapus</button><button id="restore" type="button" aria-pressed="false">Kembalikan</button><button id="undo" type="button" disabled>Urungkan</button></div><label class="lbl" for="brushSize">Ukuran kuas</label><input id="brushSize" type="range" min="1" max="20" step="1" value="6"></div>
+    <div class="grup" id="lightBox" hidden><div class="baris"><label class="lbl" for="brightness">Cahaya</label><span class="baris"><output id="brightnessValue" for="brightness">100%</output><button id="resetLight" type="button">Reset</button></span></div><input id="brightness" type="range" min="50" max="180" step="5" value="100"></div>
+    <div class="grup" id="fmtBox" hidden><label class="lbl" for="fmt">Format unduhan</label><select id="fmt"><option value="png">PNG (tanpa kompresi)</option><option value="jpg95">JPG kualitas tinggi</option><option value="jpg200">JPG maks. 200 KB</option></select></div>
+    <button type="button" class="pilih ikon" id="start">Pakai kamera</button>
+    <label class="pilih ikon upload" id="uploadBox">Unggah foto yang ada<input id="file" type="file" accept="image/*"></label>
   </section>
-  <aside class="panel"><label class="option"><input id="greenScreen" type="checkbox" checked><span>Koreksi green screen<small>Kurangi pantulan hijau di tepi rambut dan bahu saat memakai latar putih. Matikan jika pakaian hijau ikut berubah warna.</small></span></label><label class="fmt">Format unduhan <select id="fmt"><option value="png">PNG (tanpa kompresi)</option><option value="jpg95">JPG kualitas tinggi</option><option value="jpg200">JPG maks. 200 KB</option></select></label><div class="divider"></div><div class="section-title"><span>✦</span> Cara menggunakan</div><ol class="steps"><li><span class="num">1</span><div><strong>Nyalakan kamera</strong>Pratinjau tampil seperti cermin. Foto yang disimpan tidak terbalik, jadi tulisan tetap terbaca.</div></li><li><span class="num">2</span><div><strong>Ikuti garis panduan</strong>Tempatkan kepala dalam lengkungan dan samakan tinggi kedua bahu.</div></li><li><span class="num">3</span><div><strong>Ambil dan simpan</strong>Periksa hasilnya, klik “Unduh foto”, lalu isi nama file sebelum menyimpan.</div></li></ol><div class="privacy">Pemrosesan foto berlangsung di browser. Model diunduh dari website ini saat pertama digunakan; foto Anda tidak dikirim ke server.<br><span id="appVersion">Versi 3.0 · Modified by SKPU</span></div></aside>
 </main>
+<footer><details><summary>Cara menggunakan</summary><ol><li>Pilih kamera atau unggah foto. Pratinjau kamera tampil seperti cermin, tetapi foto yang disimpan tidak terbalik.</li><li>Tempatkan kepala dalam garis dan samakan tinggi kedua bahu, lalu ambil foto.</li><li>Periksa hasilnya, tekan “Unduh foto”, lalu isi nama file.</li></ol></details><p>Model diunduh dari website ini saat pertama digunakan. <span id="appVersion">Versi 3.1 · Modified by SKPU</span></p></footer>
 <script>
 (()=>{
   const $=id=>document.getElementById(id), stage=$('stage'), video=$('video'), shot=$('shot'), status=$('status'), hint=$('hint');
-  const start=$('start'), capture=$('capture'), flip=$('switch'), guide=$('guide'), white=$('whiteBackground'), green=$('greenScreen');
+  const start=$('start'), capture=$('capture'), flip=$('switch'), guide=$('guide'), white=$('whiteBackground'), original=$('originalBackground'), green=$('greenScreen');
   const brightness=$('brightness'), resetLight=$('resetLight'), fileInput=$('file'), zoom=$('zoom'), ring=$('ring'), count=$('count');
   const eraseBtn=$('erase'), restoreBtn=$('restore'), undoBtn=$('undo'), brushSize=$('brushSize');
   const RATIO=2/3, PREVIEW=1400, MID=1536;
@@ -87,8 +180,24 @@
   function scaled(src,w,h){const c=cv(w,h),x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(src,0,0,w,h);return c}
   const pixels=c=>c.getContext('2d').getImageData(0,0,c.width,c.height);
 
+  // Tampilan tiga langkah: Siapkan (idle), Foto (live/adjust), Simpan (review).
+  const STEP={idle:1,live:2,adjust:2,review:3};
+  const TEXT={
+    idle:['Mau pakai foto dari mana?','Foto diproses di perangkat Anda dan tidak dikirim ke server.','Contoh posisi yang benar'],
+    live:['Samakan bahu dengan garis','Hadap lurus ke kamera. Garis menjadi hijau saat posisi pas.',''],
+    adjust:['Atur posisi foto','Geser foto agar kepala dan bahu mengikuti garis. Area di dalam bingkai yang disimpan.','Geser atau zoom foto'],
+    review:['Sudah rapi?','Periksa tepi rambut dan bahu sebelum mengunduh.','Hasil foto']
+  };
+  function showStep(moved){
+    const [title,text,cap]=TEXT[mode];
+    document.body.dataset.mode=mode;
+    $('judul').textContent=title;hint.textContent=text;
+    $('capText').textContent=cap;$('capText').hidden=mode==='live';$('tip').hidden=mode!=='live';
+    if(moved){window.scrollTo(0,0);$('judul').focus({preventScroll:true})} // pembaca layar mendengar langkah baru
+  }
   function setMode(next){
-    mode=next;
+    const moved=next!==mode;
+    mode=next;showStep(moved);
     stage.classList.toggle('live',next==='live');stage.classList.toggle('adjust',next==='adjust');stage.classList.toggle('review',next==='review');
     if(next!=='live')cancelCountdown();
     if(next!=='review')setBrush('');
@@ -97,11 +206,15 @@
     refreshControls();
   }
   function refreshControls(){
-    start.textContent=mode==='live'?'Matikan kamera':mode==='review'?(photo?'Atur posisi':'Ulangi foto'):'Nyalakan kamera';
+    start.textContent=mode==='live'?'Matikan kamera':mode==='review'?(photo?'Atur posisi':'Ulangi foto'):mode==='adjust'?'Pakai kamera saja':'Pakai kamera';
+    start.className=mode==='idle'?'pilih ikon':'link';
+    [1,2,3].forEach(n=>{const b=$('step'+n),now=STEP[mode];b.disabled=busy||n>now;if(n===now)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+    if(!white.checked)original.checked=true;
+    capture.hidden=mode==='idle';$('uploadBox').hidden=mode!=='idle';$('cameraTools').hidden=mode!=='live';
+    $('lightBox').hidden=mode==='idle';$('fmtBox').hidden=mode!=='review';$('greenBox').hidden=!(mode==='review'&&white.checked);$('bgNote').hidden=mode==='review'||!white.checked;
     capture.textContent=mode==='review'?'Unduh foto':mode==='adjust'?'Proses foto':countdown?'Batal':'Ambil foto';
     capture.disabled=busy||mode==='idle';flip.disabled=busy||mode!=='live';
-    [white,green,start,fileInput].forEach(e=>e.disabled=busy);
-    $('timerBox').hidden=mode==='adjust'||mode==='review';
+    [white,original,green,start,fileInput].forEach(e=>e.disabled=busy);
     $('adjustTools').hidden=mode!=='adjust';
     $('brushTools').hidden=!(mode==='review'&&white.checked&&cut);
     [eraseBtn,restoreBtn].forEach(e=>e.disabled=busy);undoBtn.disabled=busy||!undoStack.length;
@@ -136,7 +249,7 @@
       stream=s;video.srcObject=s;await video.play();
       if(id!==revision)return;
       photo=null;raw=null;cut=null;undoStack=[];
-      setMode('live');setStatus('');hint.textContent='Pastikan wajah berada dalam lengkungan dan bahu mengikuti garis.';startGuide();
+      setMode('live');setStatus('');startGuide();
     }catch(e){
       if(id!==revision)return;
       stop();setMode(photo?'adjust':'idle');
@@ -383,7 +496,6 @@
     rawPreview=scaled(raw,Math.max(1,Math.round(raw.width*k)),Math.max(1,Math.round(raw.height*k)));
     cut=null;undoStack=[];setMode('review');
     if(!photo)stop();
-    hint.textContent=photo?'Periksa hasil foto. Pilih “Atur posisi” untuk mengubah potongan.':'Periksa hasil foto. Pilih “Ulangi foto” untuk kembali ke kamera.';
     return renderReview();
   }
   async function renderReview(){
@@ -510,12 +622,14 @@
   }
 
   // ===== Tombol =====
-  function openAdjust(){setMode('adjust');drawAdjust();setStatus('');hint.textContent='Atur posisi, lalu tekan “Proses foto”.'}
+  function openAdjust(){setMode('adjust');drawAdjust();setStatus('');}
   start.onclick=()=>{
     if(mode==='live'){revision++;stop();setMode('idle');setStatus('Kamera dimatikan.')}
     else if(mode==='review'&&photo){revision++;openAdjust()}
     else camera();
   };
+  $('step1').onclick=()=>{if(mode==='idle')return;revision++;stop();photo=null;raw=null;cut=null;undoStack=[];setMode('idle');setStatus('')};
+  $('step2').onclick=()=>{if(mode==='review')start.click()};
   flip.onclick=()=>{facing=facing==='user'?'environment':'user';stage.classList.toggle('rear',facing==='environment');cancelCountdown();camera()};
   capture.onclick=()=>{
     if(mode==='review')download();
@@ -524,7 +638,8 @@
     else takePhoto();
   };
   green.onchange=()=>{if(mode==='review'&&white.checked&&cut)drawReview()};
-  white.onchange=()=>{
+  white.onchange=original.onchange=()=>{
+    refreshControls();
     if(!white.checked)setBrush('');
     if(mode==='review')renderReview();
     else if(white.checked)getMatting().catch(()=>{}); // unduh model lebih awal
@@ -540,9 +655,9 @@
   };
 
   // ===== Panduan posisi aktif (MediaPipe Pose) =====
-  const tip=$('tip'),badge=$('badge'),gpath=guide.querySelector('path'),TIP0=tip.textContent,BADGE0=badge.textContent;
+  const tip=$('tip'),gpath=guide.querySelector('path'),TIP0=tip.textContent;
   let posePromise=null,poseMode='VIDEO',poseRun=0;
-  function showGuide(msg,ok){tip.textContent=msg;badge.textContent=ok?'POSISI PAS ✓':BADGE0;gpath.style.stroke=ok?'#7dffc4':'#ffffff'}
+  function showGuide(msg,ok){tip.textContent=msg;tip.className=ok?'ok':'';gpath.style.stroke=ok?'#7dffc4':'#ffffff'}
   async function getPose(runningMode){
     if(!posePromise)posePromise=(async()=>{
       let last;
@@ -597,7 +712,7 @@
     requestAnimationFrame(tick);
   }
   window.addEventListener('pagehide',stop);
-  updateLight();refreshControls();
+  updateLight();refreshControls();showStep(false);
 })();
 </script>
 </body>
