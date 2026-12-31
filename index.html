@@ -9,7 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a4aa3'/%3E%3Cpath d='M16 51c3-9 11-10 12-15-6-3-9-9-9-16a13 13 0 0 1 26 0c0 7-3 13-9 16 1 5 9 6 12 15' fill='none' stroke='%23ffd84a' stroke-width='4' stroke-linecap='round' stroke-dasharray='5 4'/%3E%3C/svg%3E">
   <style>
     @font-face{font-family:"Plus Jakarta Sans";src:url(lib/fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
-    :root{--biru:#0a4aa3;--biru-tua:#083c86;--biru-gelap:#06316f;--tinta:#10294d;--kuning:#ffd84a;--muda:#e3edfc;--ok:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");color-scheme:light;font:500 16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;background:var(--biru)}
+    :root{--biru:#0a4aa3;--biru-tua:#083c86;--biru-gelap:#06316f;--tinta:#10294d;--kuning:#ffd84a;--muda:#e3edfc;--ok:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");--x:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");color-scheme:light;font:500 16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;background:var(--biru)}
     *{box-sizing:border-box;min-width:0}
     [hidden]{display:none!important}
     body{margin:0;min-height:100dvh;overflow-x:clip;background:var(--biru)}
@@ -49,15 +49,19 @@
     .stage.lit video,.stage.lit.adjust #shot{filter:url(#lightFilter)}
     .stage #guide{pointer-events:none;filter:drop-shadow(0 0 3px #0a2a1ecc)}
     .stage.review #guide{display:none}
-    [data-mode=idle] #guide path{stroke:#12b76a!important}[data-mode=idle] #guide{filter:none}
+    #guide path{transition:stroke .2s}
+    #guide.ok path,[data-mode=idle] #guide path{stroke:#12b76a}
+    #guide.salah path{stroke:#f0142f}
+    #guide.ok,#guide.salah{filter:drop-shadow(0 0 2px #fff)}[data-mode=idle] #guide{filter:none}
     .stage.adjust #shot{cursor:grab;touch-action:none}
     .stage.brush #shot{touch-action:none;cursor:none}
     .ring{position:absolute;z-index:4;border:2px solid #fff;box-shadow:0 0 0 1px #000a;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
     .count{position:absolute;inset:0;z-index:5;display:grid;place-items:center;font-size:120px;font-weight:800;color:#fff;background:#0005;text-shadow:0 2px 18px #000c;pointer-events:none}
     .cap{min-height:46px;padding:4px 0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:15px;line-height:1.25}
     .cap #tip,.cap #capText{display:flex;align-items:center;gap:7px}
-    .cap .ok{color:#0c5a3a}
+    .cap .ok{color:#0c5a3a}.cap .salah{color:#b3091f}
     .cap .ok::before{content:"";flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--ok) center/contain no-repeat;mask:var(--ok) center/contain no-repeat}
+    .cap .salah::before{content:"";flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--x) center/contain no-repeat;mask:var(--x) center/contain no-repeat}
     .aksi{display:flex;flex-direction:column;gap:12px}
     .aksi h2,.lbl{font-size:16px;line-height:1.4;font-weight:700}
     .grup{display:flex;flex-direction:column;gap:7px}
@@ -157,7 +161,7 @@
   const BASES=[...new Set([new URL('./',document.baseURI).href,'https://fanindhitasan.github.io/Foto-BB/'])];
 
   // mode: idle | live (kamera) | adjust (atur posisi foto unggahan) | review (hasil)
-  let mode='idle', stream=null, facing='user', photo=null, view=null, raw=null, rawPreview=null, cut=null, brush='', undoStack=[], revision=0, lightTimer=0, busy=false;
+  let mode='idle', stream=null, facing='user', photo=null, photoPose=null, view=null, raw=null, rawPreview=null, cut=null, brush='', undoStack=[], revision=0, lightTimer=0, busy=false;
   const setStatus=s=>status.textContent=s;
   const cv=(a,b)=>{const c=document.createElement('canvas');c.width=a;c.height=b;return c};
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -168,8 +172,8 @@
   const STEP={idle:1,live:2,adjust:2,review:3};
   const TEXT={
     idle:['Mau pakai foto dari mana?','Foto diproses di perangkat Anda dan tidak dikirim ke server.','Contoh posisi yang benar'],
-    live:['Samakan bahu dengan garis','Hadap lurus ke kamera. Garis menjadi hijau saat posisi pas.',''],
-    adjust:['Atur posisi foto','Geser foto agar kepala dan bahu mengikuti garis. Area di dalam bingkai yang disimpan.','Geser atau zoom foto'],
+    live:['Samakan bahu dengan garis','Garis merah berarti posisi belum pas, hijau berarti sudah pas.',''],
+    adjust:['Atur posisi foto','Geser foto sampai garis berwarna hijau. Area di dalam bingkai yang disimpan.','Geser atau zoom foto'],
     review:['Sudah rapi?','Periksa tepi rambut dan bahu sebelum mengunduh.','Hasil foto']
   };
   function showStep(moved){
@@ -181,7 +185,7 @@
   }
   function setMode(next){
     const moved=next!==mode;
-    mode=next;showStep(moved);
+    mode=next;showStep(moved);showGuide(TIP0,null);
     stage.classList.toggle('live',next==='live');stage.classList.toggle('adjust',next==='adjust');stage.classList.toggle('review',next==='review');
     if(next!=='live')cancelCountdown();
     if(next!=='review')setBrush('');
@@ -276,6 +280,8 @@
     const ctx=shot.getContext('2d');ctx.imageSmoothingQuality='high';ctx.fillStyle='#fff';ctx.fillRect(0,0,800,1200);
     ctx.drawImage(photo,r.x,r.y,r.w,r.h,0,0,800,1200);
     zoom.value=Math.round(view.z*100);
+    $('tip').hidden=!photoPose;$('capText').hidden=!!photoPose;
+    if(photoPose)showGuide(...evaluate(photoPose,p=>({x:(p.x*photo.naturalWidth-r.x)/r.w,y:(p.y*photo.naturalHeight-r.y)/r.h}),true));
   }
   function setZoom(z,ax=.5,ay=.5){ // (ax, ay): titik pada bingkai yang tetap di tempat
     const a=viewRect(),px=a.x+a.w*ax,py=a.y+a.h*ay;view.z=clamp(z,1,5);
@@ -283,20 +289,22 @@
     view.x=px-nw*(ax-.5);view.y=py-nh*(ay-.5);view.touched=true;drawAdjust();
   }
   function resetView(){view={x:photo.naturalWidth/2,y:photo.naturalHeight/2,z:1,touched:false}}
-  // Samakan hidung dan lebar bahu dengan garis panduan.
+  // Samakan kepala dan lebar bahu dengan garis panduan.
   async function autoFit(){
     const target=photo;
     setStatus('Mencari posisi wajah…');
     try{
       const lm=await getPose('IMAGE');
-      if(photo!==target||mode!=='adjust'||view.touched){if(mode==='adjust')setStatus('');return}
+      if(photo!==target||mode!=='adjust'){if(mode==='adjust')setStatus('');return}
       const W=photo.naturalWidth,H=photo.naturalHeight,k=Math.min(1,1280/Math.max(W,H));
       const p=lm.detect(scaled(photo,Math.max(1,Math.round(W*k)),Math.max(1,Math.round(H*k)))).landmarks?.[0];
       if(!p||[0,11,12].some(i=>(p[i].visibility??1)<.5)){setStatus('Wajah belum terdeteksi. Geser dan zoom foto secara manual.');return}
-      const width=Math.max(Math.abs(p[11].x-p[12].x)*W/.61,Math.abs(p[7].x-p[8].x)*W/.32);
-      view.z=clamp(centerRect(W,H).w/width,1,5);
-      const w=centerRect(W,H).w/view.z,h=w/RATIO;
-      view.x=p[0].x*W+w*.01;view.y=p[0].y*H+h*.15;
+      photoPose=p;
+      if(view.touched){drawAdjust();setStatus('');return}
+      const full=centerRect(W,H).w,width=Math.max(Math.abs(p[11].x-p[12].x)*W/POSE.shoulder,Math.abs(p[7].x-p[8].x)*W/.36);
+      view.z=clamp(full/width,1,5);
+      const w=full/view.z,h=w/RATIO;
+      view.x=(p[7].x+p[8].x)/2*W+w*(.5-POSE.head);view.y=p[0].y*H+h*(.5-POSE.nose);
       drawAdjust();setStatus('');
     }catch(e){console.warn('Deteksi wajah gagal:',e);if(photo===target&&mode==='adjust')setStatus('Posisi otomatis belum tersedia. Geser dan zoom foto secara manual.')}
   }
@@ -632,16 +640,17 @@
     const file=fileInput.files?.[0];if(!file)return;
     fileInput.value=''; // agar foto yang sama bisa dipilih lagi
     const url=URL.createObjectURL(file),img=new Image();
-    img.onload=()=>{revision++;stop();photo=img;raw=null;cut=null;undoStack=[];resetView();openAdjust();autoFit()};
+    img.onload=()=>{revision++;stop();photo=img;photoPose=null;raw=null;cut=null;undoStack=[];resetView();openAdjust();autoFit()};
     img.onerror=()=>{URL.revokeObjectURL(url);setStatus('Foto tidak dapat dibuka. Gunakan file JPG atau PNG.')};
     if(photo?.src)URL.revokeObjectURL(photo.src);
     img.src=url;
   };
 
   // ===== Panduan posisi aktif (MediaPipe Pose) =====
-  const tip=$('tip'),gpath=guide.querySelector('path'),TIP0=tip.textContent;
+  const tip=$('tip'),TIP0=tip.textContent;
   let posePromise=null,poseMode='VIDEO',poseRun=0;
-  function showGuide(msg,ok){tip.textContent=msg;tip.className=ok?'ok':'';gpath.style.stroke=ok?'#7dffc4':'#ffffff'}
+  // ok: true = pas (hijau), false = salah (merah), null = belum dinilai (putih).
+  function showGuide(msg,ok){tip.textContent=msg;tip.className=ok===null?'':ok?'ok':'salah';guide.setAttribute('class',tip.className)}
   async function getPose(runningMode){
     if(!posePromise)posePromise=(async()=>{
       let last;
@@ -657,39 +666,44 @@
     if(poseMode!==runningMode){poseMode=runningMode;await lm.setOptions({runningMode})}
     return lm;
   }
-  // Mengembalikan [pesan, pas?]. Koordinat dipetakan ke area 2:3 yang sama dengan crop().
-  function evaluate(lm){
-    const ids=[0,2,5,11,12];
-    if(!lm||ids.some(i=>(lm[i].visibility??1)<.5))return['Wajah dan bahu belum terlihat. Mundur sedikit',false];
-    const vw=video.videoWidth,vh=video.videoHeight,fw=Math.min(1,(vh*2/3)/vw),fh=Math.min(1,(vw*1.5)/vh),ox=(1-fw)/2,oy=(1-fh)/2;
-    const P=p=>{const x=(p.x-ox)/fw;return{x:facing==='user'?1-x:x,y:(p.y-oy)/fh}};
-    const [n,e1,e2,s1,s2]=ids.map(i=>P(lm[i]));
+  // Target diukur dari contoh-posisi.webp, foto yang bentuknya sama dengan garis panduan.
+  const POSE={shoulder:.78,head:.51,nose:.48,shoulderY:.765};
+  // Mengembalikan [pesan, pas?]. P memetakan titik model ke bingkai 2:3 (0 sampai 1); still = foto unggahan.
+  function evaluate(lm,P,still){
+    const ids=[0,2,5,7,8,11,12],say=(live,photo)=>[still?photo:live,false];
+    if(!lm||[0,2,5,11,12].some(i=>(lm[i].visibility??1)<.5))return say('Wajah dan bahu belum terlihat. Mundur sedikit','Wajah dan bahu belum terlihat');
+    const [n,e1,e2,r1,r2,s1,s2]=ids.map(i=>P(lm[i]));
     const deg=(a,b)=>Math.abs(Math.atan2((b.y-a.y)*1.5,Math.abs(b.x-a.x))*57.3);
-    const sw=Math.abs(s2.x-s1.x),sy=(s1.y+s2.y)/2,eyeD=Math.abs(e1.x-e2.x)||.001;
-    if(sw<.5)return['Terlalu jauh. Dekatkan diri ke kamera',false];
-    if(sw>.72)return['Terlalu dekat. Mundur sedikit',false];
-    if(n.x-.49>.05)return['Wajah terlalu ke kanan. Geser ke kiri',false];
-    if(.49-n.x>.05)return['Wajah terlalu ke kiri. Geser ke kanan',false];
-    if(n.y<.29||sy<.60)return['Kepala terlalu ke atas. Naikkan kamera',false];
-    if(n.y>.41||sy>.74)return['Kepala terlalu ke bawah. Turunkan kamera',false];
-    if(deg(s1,s2)>4)return['Bahu miring. Ratakan kedua bahu',false];
-    if(deg(e1,e2)>5)return['Kepala miring. Tegakkan kepala',false];
-    if(Math.abs(n.x-(e1.x+e2.x)/2)/eyeD>.35)return['Hadap lurus ke kamera',false];
-    return['Posisi sudah pas. Ambil foto!',true];
+    // Titik tengah telinga dipakai agar wajah lurus maupun sedikit menyerong tetap dinilai di tengah.
+    const sw=Math.abs(s2.x-s1.x),sy=(s1.y+s2.y)/2,head=(r1.x+r2.x)/2,eyeD=Math.abs(e1.x-e2.x)||.001;
+    if(sw<POSE.shoulder-.12)return say('Terlalu jauh. Dekatkan diri ke kamera','Terlalu kecil. Perbesar foto');
+    if(sw>POSE.shoulder+.11)return say('Terlalu dekat. Mundur sedikit','Terlalu besar. Perkecil foto');
+    if(head-POSE.head>.06)return say('Wajah terlalu ke kanan. Geser ke kiri','Geser foto ke kiri');
+    if(POSE.head-head>.06)return say('Wajah terlalu ke kiri. Geser ke kanan','Geser foto ke kanan');
+    if(n.y<POSE.nose-.06||sy<POSE.shoulderY-.07)return say('Kepala terlalu ke atas. Naikkan kamera','Geser foto ke bawah');
+    if(n.y>POSE.nose+.06||sy>POSE.shoulderY+.07)return say('Kepala terlalu ke bawah. Turunkan kamera','Geser foto ke atas');
+    if(deg(s1,s2)>4)return say('Bahu miring. Ratakan kedua bahu','Bahu di foto ini miring');
+    if(deg(e1,e2)>6)return say('Kepala miring. Tegakkan kepala','Kepala di foto ini miring');
+    if(Math.abs(n.x-(e1.x+e2.x)/2)/eyeD>.35)return say('Wajah terlalu menyamping. Hadap ke kamera','Wajah di foto ini menyamping');
+    return[still?'Posisi sudah pas':'Posisi sudah pas. Ambil foto!',true];
+  }
+  function cameraPoint(){
+    const vw=video.videoWidth,vh=video.videoHeight,fw=Math.min(1,(vh*2/3)/vw),fh=Math.min(1,(vw*1.5)/vh),ox=(1-fw)/2,oy=(1-fh)/2;
+    return p=>{const x=(p.x-ox)/fw;return{x:facing==='user'?1-x:x,y:(p.y-oy)/fh}};
   }
   async function startGuide(){
     const id=++poseRun;let lm;
-    showGuide('Memuat panduan posisi…',false);
-    try{lm=await getPose('VIDEO')}catch(e){console.warn(e);if(id===poseRun)showGuide(TIP0,false);return}
+    showGuide('Memuat panduan posisi…',null);
+    try{lm=await getPose('VIDEO')}catch(e){console.warn(e);if(id===poseRun)showGuide(TIP0,null);return}
     let last=0,prev='',cnt=0,shown='';
     const tick=t=>{
       if(id!==poseRun)return;
-      if(!stream||mode!=='live'){showGuide(TIP0,false);return}
+      if(!stream||mode!=='live')return;
       requestAnimationFrame(tick);
       if(t-last<110||!video.videoWidth||video.readyState<2)return;
       last=t;
       let r;try{r=lm.detectForVideo(video,performance.now())}catch(e){return}
-      const [msg,ok]=evaluate(r.landmarks?.[0]);
+      const [msg,ok]=evaluate(r.landmarks?.[0],cameraPoint(),false);
       if(msg===prev)cnt++;else{prev=msg;cnt=1}
       if(cnt>=2&&msg!==shown){shown=msg;showGuide(msg,ok)} // 2 frame sama berturut-turut agar teks tidak berkedip
     };
