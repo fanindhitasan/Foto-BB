@@ -49,7 +49,7 @@
     .stage.lit video,.stage.lit.adjust #shot{filter:url(#lightFilter)}
     .stage #guide{pointer-events:none;filter:drop-shadow(0 0 3px #0a2a1ecc)}
     .stage.review #guide{display:none}
-    [data-mode=idle] #guide path{stroke:#7dffc4!important}
+    [data-mode=idle] #guide path{stroke:#12b76a!important}[data-mode=idle] #guide{filter:none}
     .stage.adjust #shot{cursor:grab;touch-action:none}
     .stage.brush #shot{touch-action:none;cursor:none}
     .ring{position:absolute;z-index:4;border:2px solid #fff;box-shadow:0 0 0 1px #000a;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
@@ -121,23 +121,7 @@
   <div class="judul"><h1 id="judul" tabindex="-1">Mau pakai foto dari mana?</h1><p class="hint" id="hint">Foto diproses di perangkat Anda dan tidak dikirim ke server.</p></div>
   <div class="bingkai">
     <div class="stage" id="stage">
-      <svg role="img" aria-label="Contoh posisi kepala dan bahu yang benar" viewBox="0 0 1024 1536" class="contoh">
-<rect width="1024" height="1536" fill="#ffffff"></rect>
-<g><rect width="1024" height="1536" fill="#b9b3a6"></rect><rect x="620" width="404" height="1536" fill="#a79f90"></rect><rect x="60" y="90" width="330" height="560" fill="#dfe6e2"></rect><rect x="215" y="90" width="16" height="560" fill="#8d8577"></rect><rect x="60" y="360" width="330" height="14" fill="#8d8577"></rect><rect x="800" y="330" width="224" height="22" fill="#6d6253"></rect><rect x="840" y="200" width="40" height="130" fill="#7c3b34"></rect><rect x="884" y="180" width="34" height="150" fill="#31566a"></rect><rect x="922" y="215" width="46" height="115" fill="#c7a55c"></rect></g>
-<path d="M0 1075C80 1035 160 1000 250 955C290 940 320 925 340 912H650C680 950 710 975 745 992C840 1032 895 1065 926 1125C972 1220 1000 1330 1024 1420V1536H0Z" fill="#22334f"></path>
-<path d="M330 915L500 1290 672 930 640 860H360Z" fill="#f4f6f8"></path>
-<path d="M372 760H625V925C600 1010 545 1060 498 1075C445 1055 395 1005 372 925Z" fill="#b97f5b"></path>
-<path d="M330 905L372 880 498 1080 420 1150ZM668 915L625 880 498 1080 580 1150Z" fill="#ffffff"></path>
-<path d="M330 915L262 950 200 1130 300 1170 260 1215 500 1536V1290ZM672 930L745 990 800 1130 705 1175 745 1215 500 1536V1290Z" fill="#1a2840"></path>
-<ellipse cx="276" cy="610" rx="42" ry="70" fill="#c48a64"></ellipse><ellipse cx="730" cy="610" rx="42" ry="70" fill="#b97f5b"></ellipse>
-<path d="M278 470C278 320 370 250 502 250S728 320 728 470V640C728 790 610 890 502 890S278 790 278 640Z" fill="#d49b74"></path>
-<path d="M640 330C700 370 728 420 728 470V640C728 790 610 890 502 890C620 840 680 740 680 620C680 500 670 420 640 330Z" fill="#c48a64"></path>
-<path d="M262 580C235 330 330 182 505 180C690 178 775 330 744 580C728 560 722 500 712 450C640 455 520 430 440 370C400 420 320 440 296 470C286 510 280 560 262 580Z" fill="#241c1a"></path>
-<path d="M352 535C380 512 425 512 452 530M556 530C585 512 628 512 656 535" stroke="#241c1a" stroke-width="15" fill="none" stroke-linecap="round"></path>
-<ellipse cx="404" cy="590" rx="34" ry="19" fill="#ffffff"></ellipse><ellipse cx="604" cy="590" rx="34" ry="19" fill="#ffffff"></ellipse><circle cx="404" cy="590" r="17" fill="#2b1d18"></circle><circle cx="604" cy="590" r="17" fill="#2b1d18"></circle>
-<path d="M368 584C385 566 424 566 440 584M568 584C585 566 624 566 640 584" stroke="#241c1a" stroke-width="8" fill="none" stroke-linecap="round"></path>
-<path d="M500 600C492 650 478 680 486 694C498 706 516 704 528 696" stroke="#a96d4b" stroke-width="10" fill="none" stroke-linecap="round"></path>
-<path d="M418 756C470 772 540 772 590 756C574 806 540 822 504 822S436 806 418 756Z" fill="#ffffff" stroke="#9c4f43" stroke-width="9" stroke-linejoin="round"></path></svg>
+      <img class="contoh" src="contoh-posisi.webp" width="840" height="1260" alt="Contoh posisi kepala dan bahu yang benar">
       <video id="video" autoplay muted playsinline aria-label="Pratinjau kamera"></video>
       <canvas id="shot" role="img" aria-label="Foto"></canvas>
       <svg id="guide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536" preserveAspectRatio="none" aria-hidden="true">
